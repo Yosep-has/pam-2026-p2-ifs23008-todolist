@@ -8,15 +8,17 @@ import org.delcom.services.TodoService
 import org.koin.dsl.module
 
 val todoModule = module {
-
+    // Repository
     single<ITodoRepository> {
         TodoRepository()
     }
 
+    // Service
     single<ITodoService> {
         TodoService(get())
     }
 
+    // Controller
     single {
         TodoController(get())
     }
